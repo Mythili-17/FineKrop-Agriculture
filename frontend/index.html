@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FineKROP - AI Agriculture Platform</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- navbar sections starts  -->
+    <header class="header">
+        <div class="logo">
+            <h1><i class="fas fa-leaf logo-icon"></i> <span data-i18n="logo">FineKROP</span></h1>
+        </div>
+
+        <nav class="navbar">
+            <a href="#home" data-i18n="nav_home">Home</a>
+            <a href="#features" data-i18n="nav_features">Features</a>
+            <a href="#crop-analysis" data-i18n="nav_analysis">Crop Analysis</a>
+            <a href="#disease-page" data-i18n="nav_disease">Disease Detection</a>
+            <a href="#about" data-i18n="nav_about">About</a>
+        </nav>
+
+        <div class="controls">
+            <button id="langToggle" class="lang-btn">తెలుగు</button>
+            <div class="fas fa-bars" id="menu-btn"></div>
+        </div>
+    </header>
+    <!-- navbar sections ends  -->
+
+    <!-- home section stars  -->
+    <section class="home" id="home">
+        <div class="content">
+            <h1 data-i18n="home_title">FineKROP : SMART CROP RECOMMENDATIONS</h1>
+            <p data-i18n="home_subtitle">Smart Crops, Smart Choices with FineKROP!</p>
+            <div class="cta-buttons">
+                <a href="#crop-analysis" class="btn primary-btn" data-i18n="btn_analyze_now">Analyze Crops Now</a>
+                <a href="#smart-guidance" class="btn secondary-btn" data-i18n="btn_smart_guidance">Smart Guidance</a>
+            </div>
+        </div>
+
+        <div class="image-box">
+            <!-- Placeholder for Farmer Hero image, using a gradient for now -->
+            <div class="hero-image-placeholder">
+                <i class="fas fa-tractor fa-5x"></i>
+            </div>
+        </div>
+    </section>
+    <!-- home section ends -->
+
+    <!-- features section starts  -->
+    <section class="features" id="features">
+        <div class="heading">
+            <h1 class="section-title" data-i18n="features">Features</h1>
+            <p data-i18n="features_desc">Our app is packed with amazing features to revolutionize farming! With our machine learning-powered crop recommendation, farmers can make smart decisions. Plus, our advanced plant disease detection ensures accurate identification of crop ailments.</p>
+        </div>
+
+        <div class="feature-cards">
+            <div class="feature-card">
+                <i class="fas fa-seedling feature-icon"></i>
+                <h3 data-i18n="feat1_title">Smart Crop Guidance</h3>
+                <p data-i18n="feat1_desc">Make smart decisions using factors like rainfall, soil nutrients, and weather conditions.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-bug feature-icon"></i>
+                <h3 data-i18n="feat2_title">Detect Plant Disease</h3>
+                <p data-i18n="feat2_desc">Identify plant ailments accurately with deep learning models.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-pie feature-icon"></i>
+                <h3 data-i18n="feat3_title">Crop vs Weed Analysis</h3>
+                <p data-i18n="feat3_desc">Analyze crop and weed density directly from images using advanced computer vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Guidance Section -->
+    <section class="guidance" id="smart-guidance">
+        <h1 class="section-title">Smart Crop Guidance</h1>
+        <p class="section-subtitle">Enter your field parameters to get the best crop recommendation tailored to your soil and weather.</p>
+        
+        <div class="tool-container">
+            <form id="guidanceForm" class="guidance-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Nitrogen (N)</label>
+                        <input type="number" id="in-n" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phosphorous (P)</label>
+                        <input type="number" id="in-p" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Potassium (K)</label>
+                        <input type="number" id="in-k" placeholder="e.g. 50" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" id="in-temp" placeholder="e.g. 26.5" step="0.1" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" id="in-humidity" placeholder="e.g. 60" step="0.1" required>
+                    </div>
+                    <div class="input-group">
+                        <label>pH Level</label>
+                        <input type="number" id="in-ph" placeholder="e.g. 6.5" step="0.1" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Rainfall (mm)</label>
+                        <input type="number" id="in-rain" placeholder="e.g. 100" step="0.1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn primary-btn" id="recommendBtn">Get Recommendation</button>
+            </form>
+
+            <div class="loader" id="gLoader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing parameters...</p>
+            </div>
+
+            <div class="results" id="gResultsArea" style="display: none;">
+                <h3>Recommended Crop:</h3>
+                <div class="disease-res-box">
+                    <h2 id="gResCrop" style="color:var(--primary-dark)">None</h2>
+                </div>
+            </div>
+            
+            <div class="error-msg" id="gErrorMsg" style="display: none;"></div>
+        </div>
+    </section>
+
+    <!-- Crop Analysis Tool Section -->
+    <section class="analysis" id="crop-analysis">
+        <h1 class="section-title" data-i18n="analysis_title">Crop vs Weed Analysis</h1>
+        <p class="section-subtitle" data-i18n="analysis_subtitle">Upload a picture of your field to instantly determine the density of crops and weeds.</p>
+
+        <div class="tool-container">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <p data-i18n="drag_drop">Drag & drop your image here</p>
+                <p class="small-text">OR</p>
+                <label for="imageUpload" class="btn primary-btn" data-i18n="browse_files">Browse Files</label>
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+            </div>
+            
+            <div class="preview-area" id="previewArea" style="display: none;">
+                <img id="imagePreview" src="" alt="Image Preview">
+                <div class="actions">
+                    <button class="btn secondary-btn" id="reselectBtn" data-i18n="reselect">Reselect</button>
+                    <button class="btn primary-btn" id="analyzeBtn" data-i18n="analyze_btn">Analyze Image</button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loader" id="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p data-i18n="processing">Analyzing your field... Please wait.</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="resultsArea" style="display: none;">
+                <h2 data-i18n="results_title">Results</h2>
+                <div class="result-cards">
+                    <div class="res-card crop-card">
+                        <h3><i class="fas fa-leaf"></i> <span data-i18n="res_crop">Crop Area</span></h3>
+                        <h1 id="resCropVal">0%</h1>
+                    </div>
+                    <div class="res-card weed-card">
+                        <h3><i class="fas fa-skull-crossbones"></i> <span data-i18n="res_weed">Weed Area</span></h3>
+                        <h1 id="resWeedVal">0%</h1>
+                    </div>
+                </div>
+                <p class="recommendation" id="resRecommendation"></p>
+            </div>
+            <!-- Error messages -->
+            <div class="error-msg" id="errorMsg" style="display: none;"></div>
+        </div>
+    </section>
+
+
+    <!-- Disease Detection Section (Future Ready) -->
+    <section class="disease" id="disease-page">
+        <h1 class="section-title" data-i18n="disease_title">Plant Disease Detection</h1>
+        <p class="section-subtitle" data-i18n="disease_subtitle">Check your leaves for potential diseases and get instant recommendations.</p>
+        
+        <div class="tool-container">
+            <div class="upload-area" id="dUploadArea">
+                <i class="fas fa-leaf upload-icon" style="color: var(--secondary);"></i>
+                <label for="dImageUpload" class="btn primary-btn" data-i18n="upload_leaf">Upload Leaf Image</label>
+                <input type="file" id="dImageUpload" accept="image/*" hidden>
+            </div>
+            <div class="preview-area" id="dPreviewArea" style="display: none;">
+                <img id="dImagePreview" src="" alt="Disease Preview">
+                <div class="actions">
+                    <button class="btn primary-btn" id="dAnalyzeBtn" data-i18n="check_disease">Check Disease</button>
+                </div>
+            </div>
+            <!-- Disease Results -->
+            <div class="results" id="dResultsArea" style="display: none;">
+                <h3 data-i18n="detected_disease">Detected Disease:</h3>
+                <div class="disease-res-box">
+                    <h2 id="dResDisease" style="color:red">None</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about" id="about">
+         <div class="heading">
+            <h1 class="section-title" data-i18n="about">About FineKROP</h1>
+            <p data-i18n="about_desc">Built to empower farmers with the precision of AI. From analyzing crops directly from satellite/drone images to helping diagnose blights and pests early, our goal is high yield with minimal effort.</p>
+        </div>
+    </section>
+
+    <!-- footer section starts  -->
+    <section class="footer" id="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3 data-i18n="quick_links">Quick links</h3>
+                <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+                <a href="#features"><i class="fas fa-chevron-right"></i> Features</a>
+                <a href="#about"><i class="fas fa-chevron-right"></i> About</a>
+            </div>
+
+            <div class="box">
+                <h3 data-i18n="extra_links">Extra links</h3>
+                <a href="#"><i class="fas fa-chevron-right"></i> Ask questions</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Terms of use</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Privacy policy</a>
+            </div>
+
+            <div class="box">
+                <h3 data-i18n="helpful_res">Helpful Resources</h3>
+                <a href="#"><i class="fas fa-chevron-right"></i> FAQs</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> User Guides</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Support Center</a>
+            </div>
+
+            <div class="box">
+                <h3 data-i18n="stay_conn">Stay Connected</h3>
+                <a href="#"><i class="fas fa-chevron-right"></i> Future Scope</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Community Forum</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Newsletter</a>
+            </div>
+        </div>
+
+        <div class="credit">©️ Copyright – All Rights Reserved
+            <a href="" target="_blank"><span>Team FineKROP</span></a>
+        </div>
+    </section>
+
+    <!-- Script references -->
+    <script src="js/main.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# MacOS files
+.DS_Store
+
+# Machine Learning & Large Datasets
+backend/dataset/
+backend/dataset_v2/
+*.h5
+*.keras
+*.model
